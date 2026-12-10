@@ -24,6 +24,30 @@
           "value": "数列由二次幂和的整除关系定义。这个猜想询问该整除关系能否延伸到每个非负整数指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The membership guard excludes zero and an empty odd non-unitary divisor set. Exponent zero counts the divisors, and exponent two is the defining membership condition.",
+        "correspondence": {
+          "conclusion": "The odd non-unitary divisor p-th power sum divides the full non-unitary divisor p-th power sum for every member and every natural exponent, exactly the positive claim of the first comment.",
+          "correspondence": "The frozen English README matches the decoded publication request. Both translations express the same domains, filters, sums, guard and divisibility direction as the frozen Lean definitions. The source index ranges over all terms, equivalently over their membership predicate.",
+          "definitions": "Positive natural divisors are filtered by gcd greater than one and then by odd remainder to define D and D_odd. The two finite sums use natural powers and agree with the source programs.",
+          "hypotheses": "For each positive sequence value, the odd square sum is positive and divides the full square sum. The exponent ranges over nonnegative integers without further restrictions.",
+          "reviewer": "site-review-DkLH5FICKVYPgSmR3vJQhEQokPBuZUt69qya2aqqrWA",
+          "scope": "The target is the complete first COMMENTS conjecture. The subsequent cubic question at 9216 and the 2022 odd-prime closure remark are distinct source questions with separate coordinates and proof obligations.",
+          "source_statement": "OEIS A319927 first COMMENTS item at fixed source HTML line 200 states all-exponents divisibility for every a(n). NAME line 131, OFFSET line 184 and PARI lines 301–305 provide the membership conventions."
+        },
+        "dependencies": "The target imports Mathlib.NumberTheory.Divisors and uses the standard natural divisor finset, gcd, exact division for divisors, powers, finite sums and divisibility. The upstream refutation uses the same definitions.",
+        "domains": "All represented sequence values and individual divisors are positive natural numbers. Exponents range over all natural numbers, and both sums are natural-valued finite sums.",
+        "evidence": {
+          "audit_sha256": "e9eff5218771f060c9b9ebe4b3c70b14e42bcbc68353fe009a7fa707aef82efb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20139cd9d6eb6be248116e5fa19dc9325b94c7cbf8dccd4311e84f563d18f791"
+        },
+        "nonvacuity": "OEIS DATA starts with 9 and 18. The second COMMENTS item locates 9216 as a(1305), and the fixed Lean certificate explicitly establishes membership there.",
+        "preparer": "site-publication-ef9377d2b2f9d7f9a3569265fe62fffdc85525fa",
+        "reviewer": "site-review-DkLH5FICKVYPgSmR3vJQhEQokPBuZUt69qya2aqqrWA",
+        "source_sha256": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09",
+        "target_digest": "881cfebe9c592a851aeaee8f8c8b102f8cd7e5af964c6c3fe4088abcfda9d928"
+      },
       "source": {
         "authors": [
           "Ivan N. Ianakiev"
@@ -34,7 +58,7 @@
         "revision": "ef9377d2b2f9d7f9a3569265fe62fffdc85525fa",
         "sha256": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "881cfebe9c592a851aeaee8f8c8b102f8cd7e5af964c6c3fe4088abcfda9d928"
     }
   }
