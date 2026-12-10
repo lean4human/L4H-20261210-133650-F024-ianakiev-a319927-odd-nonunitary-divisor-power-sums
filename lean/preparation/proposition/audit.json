@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=1 the finset is empty and all gcd-one divisors are excluded. The member predicate also excludes zero before the sum conditions are used.",
+      "clause": "nonunitary-divisors",
+      "conclusion": "The filtered finset is exactly the set D(k) of non-unitary divisors specified by the manuscript and source divisor-selection programs.",
+      "definitions": "Nat.divisors enumerates the positive divisors for positive n, and n / d is exact there. The gcd condition is equivalent to gcd being different from one.",
+      "dependencies": "The filter depends on Mathlib.NumberTheory.Divisors, natural-number division and Nat.gcd. Finset enumeration prevents multiplicity of divisors.",
+      "hypotheses": "The positive-integer restriction is supplied by A319927.member at every use in the conjecture. A divisor of a positive integer is positive.",
+      "nonvacuity": "The source example at k=18 lists the non-unitary divisors 3 and 6, demonstrating that this predicate has nonempty instances.",
+      "quantifiers": "For every positive represented integer k, the filter ranges over all positive natural divisors d of k.",
+      "scope_and_credit": "OEIS HTML lines 279–281 and 301–303 give the gcd filter, with line 323 identifying unitary divisors. The source entry is credited to Ianakiev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=0 each positive divisor contributes one. An empty divisor set yields zero by the finite-sum convention.",
+      "clause": "full-power-sum",
+      "conclusion": "Every non-unitary divisor contributes once with exponent p, so the right-hand quantity in both the square condition and conjecture is correct.",
+      "definitions": "S p n is a natural-valued finite sum of the p-th powers of all elements in the nonunitaryDivisors finset, exactly S_p(k).",
+      "dependencies": "This definition uses the preceding gcd filter and Mathlib finite natural-number sums and powers, directly expressing the source summation.",
+      "hypotheses": "For the source domain the argument is positive and p is a nonnegative integer. No primality or upper bound is imposed.",
+      "nonvacuity": "The nonempty divisor set of 18 in the source example makes the full sum meaningful, and the program su2 computes its square sum.",
+      "quantifiers": "The sum is defined for every natural exponent p and each natural value representing a positive source integer k.",
+      "scope_and_credit": "OEIS NAME line 131, COMMENTS line 200 and MATHEMATICA line 279 specify the full sum. PARI line 301 specializes it to squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the odd subset is empty, O is zero. Membership requires the square sum to be positive, hence excludes that empty subset.",
+      "clause": "odd-power-sum",
+      "conclusion": "The odd sum is the left-hand quantity of both divisibility relations on the frozen target, with exactly the subset named in the manuscript.",
+      "definitions": "The extra filter d % 2 = 1 is precisely oddness for natural divisors. O p n sums their p-th powers and implements O_p(k).",
+      "dependencies": "The odd sum depends on the non-unitary finset, natural remainder modulo two and finite natural-number summation.",
+      "hypotheses": "The domain of the first filter remains positive divisors of a positive integer. The exponent has type Nat and includes zero.",
+      "nonvacuity": "The source example at 18 identifies 3 as the odd non-unitary divisor. The entry lists 9 and 18 among its sequence terms.",
+      "quantifiers": "For each positive integer value and every nonnegative integer exponent, the sum runs over exactly the odd members of D(k).",
+      "scope_and_credit": "OEIS MATHEMATICA line 281 specifies OddQ with gcd greater than one. PARI line 303 uses the equivalent d%2 condition for the square sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, one, and any positive value with no odd non-unitary divisors fail the guard. The guard excludes the unintended zero-divides-zero cases.",
+      "clause": "sequence-membership",
+      "conclusion": "Membership expresses the range of A319927 as positive integers satisfying those three conditions. Nat divisibility has the direction O 2 n divides S 2 n.",
+      "definitions": "The conjunction uses positivity of n, positivity of the odd square sum, and divisibility of the full square sum by the odd square sum.",
+      "dependencies": "The predicate uses the two finite divisor sums at exponent 2 and natural divisibility. PARI modulus zero with a positive divisor is the same condition.",
+      "hypotheses": "The NAME specifies square-sum divisibility, while PARI isok tests the nonzero odd square sum before the modulus test. The positivity guard is therefore required.",
+      "nonvacuity": "OEIS DATA begins with 9 and 18, and the second COMMENTS item explicitly identifies 9216 as a member. The registered certificate also establishes member 9216.",
+      "quantifiers": "Every candidate value is a natural integer, and membership restricts the universal conjecture exactly to positive sequence values.",
+      "scope_and_credit": "OEIS NAME line 131, OFFSET line 184 and PROG lines 301–305 establish the domain and guard. The PARI program is credited to Michel Marcus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero is included as the divisor-count case. Exponent two is supplied by membership, and other natural exponents remain unrestricted.",
+      "clause": "universal-conjecture",
+      "conclusion": "The claim asserts that the odd p-th power sum divides the full p-th power sum for all such inputs. Its universal positive direction is the original conjecture, suitable for a proof of its negation.",
+      "definitions": "The natural variable n in Lean represents the term value k in the assumptions, and p is the exponent. A319927.O and A319927.S denote the specified sums.",
+      "dependencies": "Only the frozen definitions and natural-number divisibility are needed to state the conjecture. The separately pinned result proves the negation of the definitionally corresponding claim.",
+      "hypotheses": "The sole implication premise is exact membership, encompassing positivity and guarded square divisibility. There are no restrictions on p beyond being a natural number.",
+      "nonvacuity": "The sequence has explicitly listed terms and the pinned theorem uses member 9216 with p=1 to show failure of the universally asserted divisibility.",
+      "quantifiers": "The source first COMMENTS item universally quantifies all terms a(n) and all nonnegative integer powers p. Quantifying over the membership predicate gives exactly the same values as quantifying over the positive-indexed sequence.",
+      "scope_and_credit": "OEIS source HTML line 200 is Ianakiev’s conjecture, with the entry dated at line 359. The cubic question of Munn and odd-prime closure remark are separately located and have their own obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20139cd9d6eb6be248116e5fa19dc9325b94c7cbf8dccd4311e84f563d18f791",
+  "repository": "lean4human/L4H-20261210-133650-F024-ianakiev-a319927-odd-nonunitary-divisor-power-sums",
+  "reviewer_operation": "site-review-DkLH5FICKVYPgSmR3vJQhEQokPBuZUt69qya2aqqrWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire first COMMENTS conjecture (HTML line 200) is covered by the universal-conjecture clause. The NAME (131), OFFSET (184), divisor programs (279–285, 301–305) and CROSSREFS (323) supply membership and definitions, covered by the four accompanying clauses. The English frozen statement and assumptions are the decoded manuscript text, and the Chinese request expresses the same conditions. The example at line 256 has a typographical 3^3 where the square sums and printed value 45 require 3^2, so the target follows NAME and the actual square-sum programs. The other COMMENTS items and the archive revision 21 follow-up are accounted for as related matters. The 2022 prime closure remark and 2020 cubic question have separate coordinates and proof obligations. The recorded upstream theorem refutes the complete first conjecture at exponent one.",
+  "source_digest": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09",
+  "target_id": "proposition"
+}

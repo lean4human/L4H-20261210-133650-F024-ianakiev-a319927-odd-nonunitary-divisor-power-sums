@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $k\\ge 1$, a positive divisor $d$ of $k$ is non-unitary when $\\gcd(d,k/d)>1$.",
+      "id": "nonunitary-divisors",
+      "lean_fragment": "def A319927.nonunitaryDivisors (n : ℕ) : Finset ℕ :=\n  n.divisors.filter (fun d => 1 < Nat.gcd d (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_p(k)=\\sum_{d\\in D(k)}d^p",
+      "id": "full-power-sum",
+      "lean_fragment": "def A319927.S (p n : ℕ) : ℕ :=\n  ∑ d ∈ A319927.nonunitaryDivisors n, d ^ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "O_p(k)=\\sum_{d\\in D_{\\mathrm{odd}}(k)}d^p.",
+      "id": "odd-power-sum",
+      "lean_fragment": "def A319927.O (p n : ℕ) : ℕ :=\n  ∑ d ∈ (A319927.nonunitaryDivisors n).filter (fun d => d % 2 = 1), d ^ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sequence membership means $k>0$, $O_2(k)>0$, and $O_2(k)\\mid S_2(k)$.",
+      "id": "sequence-membership",
+      "lean_fragment": "def A319927.member (n : ℕ) : Prop :=\n  0 < n ∧ 0 < A319927.O 2 n ∧ A319927.O 2 n ∣ A319927.S 2 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts $O_p(k)\\mid S_p(k)$ for each such $k$ and every $p\\ge 0$.",
+      "id": "universal-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, A319927.member n → ∀ p : ℕ, A319927.O p n ∣ A319927.S p n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef9377d2b2f9d7f9a3569265fe62fffdc85525fa",
+  "reading": {
+    "en": {
+      "contribution": "The formal target quantifies over each positive sequence member and every natural-number exponent, with the nonzero odd square sum required by the PARI membership test. The pinned TrureTuring result supplies a counterexample at 9216 and exponent 1.",
+      "credit": "Ivan N. Ianakiev introduced A319927 on 2 October 2018 and is credited with its first COMMENTS conjecture in the fixed archive. Michel Marcus supplied the guarded PARI program on 28 October 2018. Peter Munn identified the term 9216 on 21 September 2020. The formal refutation is credited to TrureTuring contributors.",
+      "motivation": "OEIS A319927 is defined by divisibility of two square sums over non-unitary divisors. The first COMMENTS item asks whether the defining divisibility persists at every nonnegative power and at every term.",
+      "statement": "Let $a(n)$ be OEIS A319927, the sequence of positive integers for which the sum of the squares of the odd non-unitary divisors is positive and divides the sum of the squares of all non-unitary divisors. Ianakiev conjectured that for every $n\\ge 1$ and every integer $p\\ge 0$, the sum of the $p$-th powers of the odd non-unitary divisors of $a(n)$ divides the sum of the $p$-th powers of all its non-unitary divisors.",
+      "title": "Ianakiev’s conjecture on odd non-unitary divisor power sums (OEIS A319927)"
+    },
+    "zh": {
+      "contribution": "Lean 以满足正性和平方和整除条件的正整数参数表示数列项，以自然数表示指数，保留 PARI 程序的非零保护条件。固定的 TrureTuring 定理通过 9216 在指数 1 时的反例否证该全称命题。",
+      "credit": "Ivan N. Ianakiev 于 2018 年 10 月 2 日创建 A319927，固定档案将首条猜想归于其本人。Michel Marcus 于 2018 年 10 月 28 日给出带非零条件的 PARI 程序，Peter Munn 于 2020 年 9 月 21 日指出数列项 9216。形式化否证归功于 TrureTuring 贡献者。",
+      "motivation": "OEIS A319927 以奇数非酉约数平方和整除全部非酉约数平方和为成员条件。首条评论猜想对每一个数列项和每个非负整数指数均保持此整除关系。",
+      "statement": "设 $a(n)$ 为 OEIS A319927。该数列由满足下列条件的正整数组成：奇数非酉约数的平方和为正，且整除所有非酉约数的平方和。Ianakiev 猜想，对每个 $n\\ge 1$ 和每个非负整数 $p$，$a(n)$ 的奇数非酉约数的 $p$ 次幂之和整除它的所有非酉约数的 $p$ 次幂之和。",
+      "title": "Ianakiev 的奇数非酉约数幂和猜想（OEIS A319927）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133650-F024-ianakiev-a319927-odd-nonunitary-divisor-power-sums",
+  "review_scope": {
+    "boundary_cases": "The membership guard excludes zero and an empty odd non-unitary divisor set. Exponent zero counts the divisors, and exponent two is the defining membership condition.",
+    "correspondence": {
+      "conclusion": "The odd non-unitary divisor p-th power sum divides the full non-unitary divisor p-th power sum for every member and every natural exponent, exactly the positive claim of the first comment.",
+      "correspondence": "The frozen English README matches the decoded publication request. Both translations express the same domains, filters, sums, guard and divisibility direction as the frozen Lean definitions. The source index ranges over all terms, equivalently over their membership predicate.",
+      "definitions": "Positive natural divisors are filtered by gcd greater than one and then by odd remainder to define D and D_odd. The two finite sums use natural powers and agree with the source programs.",
+      "hypotheses": "For each positive sequence value, the odd square sum is positive and divides the full square sum. The exponent ranges over nonnegative integers without further restrictions.",
+      "reviewer": "site-review-DkLH5FICKVYPgSmR3vJQhEQokPBuZUt69qya2aqqrWA",
+      "scope": "The target is the complete first COMMENTS conjecture. The subsequent cubic question at 9216 and the 2022 odd-prime closure remark are distinct source questions with separate coordinates and proof obligations.",
+      "source_statement": "OEIS A319927 first COMMENTS item at fixed source HTML line 200 states all-exponents divisibility for every a(n). NAME line 131, OFFSET line 184 and PARI lines 301–305 provide the membership conventions."
+    },
+    "dependencies": "The target imports Mathlib.NumberTheory.Divisors and uses the standard natural divisor finset, gcd, exact division for divisors, powers, finite sums and divisibility. The upstream refutation uses the same definitions.",
+    "domains": "All represented sequence values and individual divisors are positive natural numbers. Exponents range over all natural numbers, and both sums are natural-valued finite sums.",
+    "nonvacuity": "OEIS DATA starts with 9 and 18. The second COMMENTS item locates 9216 as a(1305), and the fixed Lean certificate explicitly establishes membership there.",
+    "preparer": "site-publication-ef9377d2b2f9d7f9a3569265fe62fffdc85525fa",
+    "reviewer": "site-review-DkLH5FICKVYPgSmR3vJQhEQokPBuZUt69qya2aqqrWA",
+    "source_sha256": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09",
+    "target_digest": "881cfebe9c592a851aeaee8f8c8b102f8cd7e5af964c6c3fe4088abcfda9d928"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan N. Ianakiev"
+    ],
+    "locator": "COMMENTS, first item, beginning “Conjecture: For any nonnegative integer power p”. NAME defines the sequence and OFFSET gives the first index. PROG, PARI isok, supplies the nonzero odd square sum condition.",
+    "path": "README.md",
+    "prior_credit": "Ivan N. Ianakiev posed the conjecture in A319927. Michel Marcus’s PARI program makes the positive odd square sum condition explicit. Peter Munn identified 9216 as sequence term a(1305). The cited TrureTuring theorem certifies that 9216 belongs to the sequence and refutes the conjecture at exponent 1.",
+    "revision": "ef9377d2b2f9d7f9a3569265fe62fffdc85525fa",
+    "sha256": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09"
+  },
+  "source_digest": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09",
+  "sources": {
+    "README.md": {
+      "sha256": "9e50541aca22f8a795e56fdbaddf7bee0390dc594cd0ccfa457854b145522a09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\n\nopen scoped BigOperators\n\n/-- Divisors with a nontrivial common factor with their complementary divisor. -/\ndef A319927.nonunitaryDivisors (n : ℕ) : Finset ℕ :=\n  n.divisors.filter (fun d => 1 < Nat.gcd d (n / d))\n\n/-- Power sum over the non-unitary divisors. -/\ndef A319927.S (p n : ℕ) : ℕ :=\n  ∑ d ∈ A319927.nonunitaryDivisors n, d ^ p\n\n/-- Power sum over the odd non-unitary divisors. -/\ndef A319927.O (p n : ℕ) : ℕ :=\n  ∑ d ∈ (A319927.nonunitaryDivisors n).filter (fun d => d % 2 = 1), d ^ p\n\n/-- Sequence membership with the positive odd square sum from the PARI test. -/\ndef A319927.member (n : ℕ) : Prop :=\n  0 < n ∧ 0 < A319927.O 2 n ∧ A319927.O 2 n ∣ A319927.S 2 n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, A319927.member n → ∀ p : ℕ, A319927.O p n ∣ A319927.S p n\n",
+    "state": "preparing",
+    "target_digest": "881cfebe9c592a851aeaee8f8c8b102f8cd7e5af964c6c3fe4088abcfda9d928"
+  },
+  "target_id": "proposition"
+}
